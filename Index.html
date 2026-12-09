@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CUPE Local 503 — OHS Bargaining Priorities Ballot & Tally</title>
+<style>
+:root {
+--bg: #f5f7f8;
+--card: #ffffff;
+--ink: #172026;
+--muted: #52606d;
+--accent: #0f6b5b;
+--accent-soft: #e6f4f0;
+--warn: #8a4b08;
+--warn-soft: #fff4e5;
+--border: #d9e2ec;
+}
+* { box-sizing: border-box; }
+body {
+margin: 0;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+background: var(--bg);
+color: var(--ink);
+line-height: 1.5;
+padding: 16px;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+.card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 20px;
+margin-bottom: 16px;
+box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+h1 { margin: 0 0 6px; font-size: 1.45rem; }
+h2 { margin: 0 0 10px; font-size: 1.15rem; }
+p.muted { color: var(--muted); margin: 4px 0 12px; font-size: 0.95rem; }
+.notice {
+background: var(--accent-soft);
+border-left: 4px solid var(--accent);
+padding: 12px 14px;
+border-radius: 8px;
+font-size: 0.92rem;
+margin-bottom: 14px;
+}
+.warn {
+background: var(--warn-soft);
+border-left: 4px solid var(--warn);
+color: var(--warn);
+padding: 10px 14px;
+border-radius: 8px;
+font-size: 0.9rem;
+margin-top: 10px;
+}
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 12px;
+margin-bottom: 14px;
+}
+label.field-label {
+display: block;
+font-weight: 600;
+font-size: 0.9rem;
+margin-bottom: 4px;
+}
+select, input[type="text"], textarea {
+width: 100%;
+padding: 10px;
+border: 1px solid var(--border);
+border-radius: 8px;
+font-size: 0.95rem;
+background: #fff;
+color: var(--ink);
+}
+.item-row {
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 12px 14px;
+margin-bottom: 10px;
+background: #fafcfd;
+}
+.item-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 3px; }
+.item-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
+.rank-picks {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+align-items: center;
+}
+.rank-pill {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+font-size: 0.85rem;
+background: #fff;
+border: 1px solid var(--border);
+padding: 5px 9px;
+border-radius: 999px;
+cursor: pointer;
+}
+.btns {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 14px;
+}
+button {
+border: none;
+border-radius: 8px;
+padding: 10px 16px;
+font-weight: 600;
+font-size: 0.95rem;
+cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-secondary { background: #e4e7eb; color: var(--ink); }
+.btn-danger { background: #fde8e8; color: #9b1c1c; }
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.88rem;
+margin-top: 10px;
+}
+th, td {
+border-bottom: 1px solid var(--border);
+padding: 8px 6px;
+text-align: left;
+}
+th { background: #f0f4f8; font-weight: 700; }
+.num { text-align: right; white-space: nowrap; }
+pre.summary-out {
+background: #102a43;
+color: #f0f4f8;
+padding: 14px;
+border-radius: 8px;
+overflow-x: auto;
+font-size: 0.84rem;
+white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<h1>CUPE Local 503 — OHS Bargaining Priorities Ballot</h1>
+<p class="muted">Ottawa Humane Society Member Priority Poll • Pick your <strong>Top 2</strong> must-haves, plus <strong>3 more</strong> for your Top 5 (or rank #3–#10).</p>
+<div class="notice">
+<strong>How Voting Works:</strong> Choose one item for <strong>#1</strong> and a different item for <strong>#2</strong> (required). Then pick up to 3 more items for <strong>#3–#5</strong> (you can also assign #6–#10 if you want). Points award 5 / 4 / 3 / 2 / 1 for ranks #1–#5 (0 for #6–#10).
+</div>
+
+<div class="grid-2">
+<div>
+<label class="field-label" for="deptInput">Department / Shift (Optional)</label>
+<input id="deptInput" type="text" placeholder="e.g., Kennel K2 / KE, Vet / Clinic, Adoptions, Intake" />
+</div>
+<div>
+<label class="field-label" for="statusInput">Employment Status (Optional)</label>
+<select id="statusInput">
+<option value="">Prefer not to say</option>
+<option value="Full-Time">Full-Time</option>
+<option value="Part-Time">Part-Time</option>
+<option value="Temporary Full-Time">Temporary Full-Time</option>
+<option value="Casual / Relief">Casual / Relief</option>
+</select>
+</div>
+</div>
+
+<div id="itemsContainer"></div>
+
+<div style="margin-top: 12px;">
+<label class="field-label" for="notesInput">Optional Note for Bargaining Committee (1–2 sentences)</label>
+<textarea id="notesInput" rows="2" placeholder="Share any floor or scheduling example that supports your top choices..."></textarea>
+</div>
+
+<div id="errorBox" class="warn" style="display:none;"></div>
+
+<div class="btns">
+<button class="btn-primary" type="button" onclick="submitBallot()">Submit Ballot & Update Tally</button>
+<button class="btn-secondary" type="button" onclick="clearForm()">Clear Selections</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Live Tally & Committee Statistics (<span id="ballotCount">0</span> Ballots)</h2>
+<p class="muted">Counts and percentages calculate automatically from ballots saved on this browser/device.</p>
+<div style="overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Bargaining Priority</th>
+<th class="num">#1 Votes (%)</th>
+<th class="num">In Top 2 (%)</th>
+<th class="num">In Top 5 (%)</th>
+<th class="num">Pts</th>
+</tr>
+</thead>
+<tbody id="tallyBody"></tbody>
+</table>
+</div>
+
+<div class="btns">
+<button class="btn-secondary" type="button" onclick="copyCommitteeSummary()">Copy Committee Summary Text</button>
+<button class="btn-secondary" type="button" onclick="downloadCsv()">Download CSV Tally</button>
+<button class="btn-danger" type="button" onclick="resetAllBallots()">Reset Local Ballots</button>
+</div>
+
+<pre id="summaryBox" class="summary-out">No ballots recorded yet.</pre>
+</div>
+</div>
+
+<script>
+const PRIORITIES = [
+{ id: 1, title: "Living-Wage Floor Reset & Fair Wage Grids", desc: "Lift Level 1 Step 1 to at least 24.10/hr living wage), scale across steps/classifications, track inflation & municipal CUPE 503 benchmarks (e.g., Ottawa's 11.15% 3-yr benchmark), and keep unified pay grids." },
+{ id: 2, title: "100% Retroactive Pay to April 1, 2026", desc: "Apply all negotiated wage increases retroactively to April 1, 2026 across all paid hours (regular, overtime, sick, vacation, and statutory holidays) for the bargaining unit." },
+{ id: 3, title: "Expanded Paramedical & Mental Health Coverage", desc: "Create a combined 2,000/yr allowance for Physiotherapy, Chiropractic, and RMT at 90%–100% reimbursement (replacing $400 net physio / $0 massage), plus $2,000/yr for mental health counselling." },
+{ id: 4, title: "Part-Time Paid Sick Leave & Benefit Buy-In", desc: "Introduce 5–6 prorated paid sick days/yr for part-time staff and create a pro-rata health and dental buy-in option for part-time workers." },
+{ id: 5, title: "Shorter Temporary Full-Time Window & Leave/WSIB Protections", desc: "Shorten temporary full-time (Article 18.07) from 6 months to 60–90 days, top up WSIB to 100% net pay with accrued sick credits, drop short-term doctor's-note mandates, and formalize 27-week Long-Term Illness Leave." },
+{ id: 6, title: "Protected Rest Between Shifts (KE to K2)", desc: "Require 11–12 consecutive hours of rest between shifts to eliminate quick turnarounds between late-evening KE closes and early-morning K2 opens." },
+{ id: 7, title: "Fair Overtime Pay (Eliminate 2-Hour Buffer)", desc: "Remove the 2-hour straight-time buffer under Article 19 so hours worked outside or beyond scheduled shifts pay 1.5x immediately." },
+{ id: 8, title: "Floor Safety Protocols & Safety Footwear Allowance", desc: "Put mandatory two-person handling procedures for flagged reactive animals into the collective agreement and raise annual safety footwear reimbursement from $150 to latex
+250/yr." }, { id: 9, title: "Shift Differentials (Evening & Weekend Premiums)", desc: "Add hourly shift premiums for evening (KE) and weekend shifts to recognize 24/7 shelter care demands." }, { id: 10, title: "Faster Part-Time Step Progression, Holiday & Wellness Account", desc: "Lower part-time step advancement from 1,500 to 1,000 hours (or annual anniversary), align starting vacation with full-time baselines, add Remembrance Day at 1.5x when worked, and set a 
+
+600/yr Health/Flexcare account." }
+ ];
+
+const STORAGE_KEY = "cupe503_ohs_bargaining_ballots_v1";
+const RANKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const POINTS_MAP = { 1: 5, 2: 4, 3: 3, 4: 2, 5: 1 };
+
+function loadBallots() {
+try {
+return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+} catch {
+return [];
+}
+}
+
+function saveBallots(ballots) {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(ballots));
+}
+
+function renderItems() {
+const container = document.getElementById("itemsContainer");
+container.innerHTML = PRIORITIES.map(item => {
+const pills = RANKS.map(r =>
+<label class="rank-pill"&gt;&lt;input type="radio" name="item_${item.id}" value="${r}" onchange="handleRankChange(${item.id}, ${r})"&gt; #${r}</label>).join(""); return
+<div class="item-row">
+<div class="item-title">${item.id}. ${item.title}</div>
+<div class="item-desc">${item.desc}&lt;/div&gt; &lt;div class="rank-picks"&gt; ${pills}
+<button class="btn-secondary" style="padding:4px 10px;font-size:0.8rem;" type="button" onclick="clearItemRank(${item.id})"&gt;Unset&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;;
+}).join("");
+}
+
+function handleRankChange(itemId, rank) {
+PRIORITIES.forEach(other => {
+if (other.id !== itemId) {
+const checked = document.querySelector(input[name="item_${other.id}"]:checked`);
+if (checked && Number(checked.value) === rank) {
+checked.checked = false;
+}
+}
+});
+}
+
+function clearItemRank(itemId) {
+const checked = document.querySelector(input[name="item_${itemId}"]:checked`);
+if (checked) checked.checked = false;
+}
+
+function clearForm() {
+document.getElementById("deptInput").value = "";
+document.getElementById("statusInput").value = "";
+document.getElementById("notesInput").value = "";
+document.getElementById("errorBox").style.display = "none";
+PRIORITIES.forEach(item => clearItemRank(item.id));
+}
+
+function submitBallot() {
+const errBox = document.getElementById("errorBox");
+const ranksByItem = {};
+let hasRank1 = false;
+let hasRank2 = false;
+
+PRIORITIES.forEach(item => {
+const checked = document.querySelector(input[name="item_${item.id}"]:checked`);
+if (checked) {
+const r = Number(checked.value);
+ranksByItem[item.id] = r;
+if (r === 1) hasRank1 = true;
+if (r === 2) hasRank2 = true;
+}
+});
+
+if (!hasRank1 || !hasRank2) {
+errBox.textContent = "Please pick both a #1 priority and a #2 priority before submitting your ballot.";
+errBox.style.display = "block";
+return;
+}
+
+errBox.style.display = "none";
+const ballots = loadBallots();
+ballots.push({
+submittedAt: new Date().toISOString(),
+department: document.getElementById("deptInput").value.trim(),
+status: document.getElementById("statusInput").value,
+notes: document.getElementById("notesInput").value.trim(),
+ranks: ranksByItem
+});
+saveBallots(ballots);
+clearForm();
+renderTally();
+}
+
+function computeStats(ballots) {
+const total = ballots.length;
+return PRIORITIES.map(item => {
+let rank1 = 0;
+let top2 = 0;
+let top5 = 0;
+let pts = 0;
+ballots.forEach(b => {
+const r = b.ranks && b.ranks[item.id];
+if (r === 1) rank1++;
+if (r === 1 || r === 2) top2++;
+if (r >= 1 && r <= 5) top5++;
+if (POINTS_MAP[r]) pts += POINTS_MAP[r];
+});
+const pct = n => total > 0 ? ((n / total) * 100).toFixed(1) : "0.0";
+return {
+...item,
+rank1, rank1Pct: pct(rank1),
+top2, top2Pct: pct(top2),
+top5, top5Pct: pct(top5),
+pts
+};
+});
+}
+
+function formatSummaryText(ballots, stats) {
+const total = ballots.length;
+if (total === 0) return "No ballots recorded yet.";
+const sorted = [...stats].sort((a, b) => b.top2 - a.top2 || b.rank1 - a.rank1 || b.pts - a.pts);
+const lines = [
+CUPE Local 503 — OHS Bargaining Priority Survey Results,
+Total Valid Ballots:${total},Scoring: #1 = 5 pts, #2 = 4 pts, #3 = 3 pts, #4 = 2 pts, #5 = 1 pt,------------------------------------------------------------]; sorted.forEach((s, idx) =&gt; { lines.push({s.title} | #1: {total} ({s.top2}/{s.top2Pct}%) | Top 5: {total} ({s.pts}`
+);
+});
+return lines.join("\n");
+}
+
+function renderTally() {
+const ballots = loadBallots();
+const stats = computeStats(ballots);
+document.getElementById("ballotCount").textContent = ballots.length;
+
+document.getElementById("tallyBody").innerHTML = stats.map(s => &lt;tr&gt; &lt;td&gt;${s.id}</td>
+<td><strong>${s.title}&lt;/strong&gt;&lt;/td&gt; &lt;td class="num"&gt;${s.rank1} (${s.rank1Pct}%)&lt;/td&gt; &lt;td class="num"&gt;${s.top2} (${s.top2Pct}%)&lt;/td&gt; &lt;td class="num"&gt;${s.top5} (${s.top5Pct}%)&lt;/td&gt; &lt;td class="num"&gt;&lt;strong&gt;${s.pts}</strong></td>
+</tr>
+`).join("");
+
+document.getElementById("summaryBox").textContent = formatSummaryText(ballots, stats);
+}
+
+function copyCommitteeSummary() {
+const text = document.getElementById("summaryBox").textContent;
+navigator.clipboard?.writeText(text);
+}
+
+function downloadCsv() {
+const ballots = loadBallots();
+const stats = computeStats(ballots);
+const headers = ["Priority_Number", "Priority_Title", "Rank1_Count", "Rank1_Pct", "Top2_Count", "Top2_Pct", "Top5_Count", "Top5_Pct", "Weighted_Points", "Total_Ballots"];
+const rows = stats.map(s => [
+s.id,
+"${s.title.replace(/"/g, '""')}"`,
+s.rank1, s.rank1Pct, s.top2, s.top2Pct, s.top5, s.top5Pct, s.pts, ballots.length
+ ].join(","));
+const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = "cupe-503-ohs-bargaining-tally.csv";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function resetAllBallots() {
+saveBallots([]);
+renderTally();
+}
+
+renderItems();
+renderTally();
+</script>
+</body>
+</html>
